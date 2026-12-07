@@ -2,13 +2,13 @@
 
 **本地优先的个人桌面 AI 工作台（Local-First Personal Desktop）—— 让任务就在你工作发生的地方运行。**
 
-把整件事交给 **Harness**：无论是办公文件、客户邮件、企业知识库与授权系统，还是能源录波与工业设备数据，任务都在你自己的电脑上运行，由你掌控数据去向与高风险审批；只要电脑在线，离开工位也能通过手机飞书随时委派、追问和审批。即便去掉所有专业子应用，它依然是一个顺手的通用个人桌面 Agent。
+把整件事交给 **Harness**：无论是办公文件、客户邮件、企业知识库与授权系统，还是能源录波与工业设备数据，任务都在你自己的电脑上运行，由你掌控数据去向与高风险审批；只要电脑在线，离开工位也能通过手机飞书随时委派、追问和审批。即便去掉所有专业子应用，它依然是一个顺手的通用个人桌面 Harness。
 
 [下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest) · [产品与架构复盘](docs/articles/2026-12-07-energymind-local-first-desktop-agent.md) · [完整功能规格](docs/features.md) · [使用指南](docs/user-guide.md) · [发行许可](https://github.com/EugeneJian/EnergyMind-Releases/blob/main/LICENSE)
 
 Alpha · Apple 芯片 · macOS 14 及以上 · 免费使用（无 EnergyMind 订阅费，仅按需使用自己的模型 API）
 
-> **深度阅读**：[《0 行手写代码，我用 AI 做出一个 9 万行本地桌面 Agent：EnergyMind 产品与架构复盘》](docs/articles/2026-12-07-energymind-local-first-desktop-agent.md) — 完整复盘本地优先定位、手机飞书远程管家体验、Skill / Session / Artifact 同步、Pi 抽象解耦、三层扩展与自动化架构门禁。
+> **深度阅读**：[《比 Agent 更难的是底盘：EnergyMind 本地优先桌面 Harness 架构复盘》](docs/articles/2026-12-07-energymind-local-first-desktop-agent.md) — 完整复盘本地优先 Harness 底盘定位、手机飞书远程管家体验、Skill / Session / Artifact 同步、Pi 抽象解耦、三层扩展与自动化架构门禁。
 
 ---
 
