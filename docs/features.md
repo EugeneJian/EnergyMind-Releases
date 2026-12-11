@@ -78,7 +78,7 @@
 
 | 编号 | 功能 | 说明与边界 |
 |---|---|---|
-| CON-01 | 企业邮箱接入 | IMAP/SMTP、Exchange 365（Microsoft Graph）和 Exchange Server（EWS），多账号。暂无 Gmail 专用 OAuth。 [邮件](user-guide.md#邮件) |
+| CON-01 | 企业邮箱接入 | IMAP/SMTP、Exchange 365（Microsoft Graph）和 Exchange Server（EWS），多账号。 [邮件](user-guide.md#邮件) |
 | CON-02 | 邮件桌面工作流与离线副本 | 收信、搜索、归档、关注和加密的离线副本。 [邮件](user-guide.md#邮件) |
 | CON-03 | 邮件交给 Harness 与带附件草稿 | 附件先经安全检查再交给 Harness；Harness 只起草，发送须在邮件窗口确认。 [邮件](user-guide.md#邮件) |
 | CON-04 | 飞书连接与远程桥接 | 用你自己的 `lark-cli` 账号，在个人飞书私聊中委派任务、追问和审批。 [飞书](user-guide.md#飞书) |
@@ -118,7 +118,7 @@ Harness 在 EM 进程内读取和操作内置子 App 的窗口，你随时在同
 
 | 编号 | 功能 | 说明与边界 |
 |---|---|---|
-| VIS-01 | 数据导入与读表缓存 | Excel、CSV、文件夹和粘贴表格；读表结果本地缓存。飞书多维表格由 Harness 读取后出图；直连 Base 和 ClickHouse 导入已移除。 [可视化](user-guide.md#可视化) |
+| VIS-01 | 数据导入与读表缓存 | Excel、CSV、文件夹和粘贴表格；读表结果本地缓存。飞书多维表格由 Harness 读取后出图，其他外部数据源经 MCP 或 CLI 接入。 [可视化](user-guide.md#可视化) |
 | VIS-02 | 交互式图表分析 | 汇总、筛选、下钻和多种图表；Harness 可在窗口中改图和下钻。 [可视化](user-guide.md#可视化) |
 | VIS-03 | Harness 关联与批量出图 | 多表合并、多系列图和柱线组合图；筛选和 XY 散点在窗口中操作。 [分析、测量与画图](user-guide.md#分析测量与画图) |
 
@@ -146,5 +146,5 @@ Harness 在 EM 进程内读取和操作内置子 App 的窗口，你随时在同
 ## 12｜暂不支持
 
 - Intel Mac、Windows 和 Linux 公开安装包。
-- Gmail 专用 OAuth、ClickHouse 导入、Modbus 写寄存器和离线语音转文字。
+- Modbus 写寄存器和离线语音转文字。
 - 飞书任务挂起和跨重启自动续跑（待排期）、示波器窗口的「积分」页签、定时任务读取邮件或飞书、无窗口的常驻后台服务。

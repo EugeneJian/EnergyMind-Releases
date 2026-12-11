@@ -462,7 +462,7 @@ Harness 查看窗口时默认截一张图，调整窗口时按需截图，交给
 | Exchange 365（Microsoft Graph） | Microsoft 365 / Exchange Online，含世纪互联中国云 | 选择云环境，用「浏览器 OAuth 2.0」或「设备码登录」授权，无需密码。`.onmschina.cn` 邮箱自动选中国云。企业要求指定租户或自有应用时在「高级设置」填写。只申请 `User.Read`、`Mail.ReadWrite`、`Mail.Send`，到期前自动续期。 |
 | Exchange 服务器（EWS） | Exchange Server 2013、2016、2019 或 Subscription Edition | 填写邮箱和密码后「自动发现」EWS 地址，找不到时手动填写，如 `https://mail.company.com/EWS/Exchange.asmx`。认证选 NTLM（域账号推荐）、基本认证或令牌认证（Bearer，令牌最长 16 KiB）。用户名可留空，或填 `DOMAIN\user`、UPN。 |
 
-密码、授权码和 Microsoft 登录凭据保存在 macOS 钥匙串。Gmail 暂无专用登录。
+密码、授权码和 Microsoft 登录凭据保存在 macOS 钥匙串。
 
 ### 账号与浏览
 
