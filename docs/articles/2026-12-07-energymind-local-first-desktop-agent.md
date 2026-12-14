@@ -1,9 +1,9 @@
 # 比 Agent 更难的是底盘：EnergyMind 本地优先桌面 Harness 架构复盘
 
 **纯个人作品，从顺手的通用桌面工作台、手机飞书体验、可插拔专业软件，到用自动化门禁守住 9 万行架构底盘稳定**  
-Eugene Jian｜2026-12-07｜撰文时的测试版：macOS `v5.2.39`（[最新公开版本](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest)）
+Eugene Jian｜2026-12-07｜撰文时的测试版：macOS `v5.2.39`（[最新公开版本](https://github.com/EugeneJian/EnergyMind-Releases/releases)）
 
-[返回产品首页](../../README.md) · [下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest) · [使用指南](../user-guide.md)
+[返回产品首页](../../README.md) · [下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases) · [使用指南](../user-guide.md)
 
 ---
 
@@ -206,5 +206,5 @@ AI 产出速度极快，但同样有天然的“偷懒本能”：喜欢往已�
 如果你也在做本地优先桌面 Harness、HITL 状态机，或复杂代码库的架构底盘治理，欢迎交流讨论。
 
 **公开可验证入口：**
-- 公开 macOS 安装包与发布说明（含校验和与许可清单）：[EnergyMind 最新公开版本](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest)
-- 最新公开版本：[EnergyMind-Releases Latest](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest)
+- 公开 macOS 安装包与发布说明（含校验和与许可清单）：[EnergyMind 最新公开版本](https://github.com/EugeneJian/EnergyMind-Releases/releases)
+- 最新公开版本：[EnergyMind-Releases](https://github.com/EugeneJian/EnergyMind-Releases/releases)

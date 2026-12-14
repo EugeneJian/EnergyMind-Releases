@@ -2,9 +2,9 @@
 
 本文是 EnergyMind 公开版的功能目录：每项一句话说明能做什么、边界在哪里，并链接到说明它怎么用的地方。用法、数量上限和操作步骤只写在[使用指南](user-guide.md)；产品介绍和场景见 [README](../README.md)；产品与架构设计思路见[产品与架构复盘](articles/2026-12-07-energymind-local-first-desktop-agent.md)。
 
-**当前公开版本 1.0.0（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
+**当前公开版本 1.0.0-beta.1（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
 
-- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见 [Latest](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest)。
+- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.1)。
 - **支持范围**：当前不提供 Intel Mac、Windows 或 Linux 安装包。
 
 **标记说明。** 「试验」：已有实现，部分真实环境或双机场景仍在持续完善。「可选插件」：在「应用 → 内置插件」中单独启停，重启后生效。
@@ -28,7 +28,7 @@
 | DES-01 | 应用大厅与内置插件 | 大厅列出已启用的子 App，子 App 第一次打开时才加载。「多媒体」和「Modbus TCP」可在内置插件中启停，Modbus TCP 默认关闭。 [启动与切换](user-guide.md#启动与切换) |
 | DES-02 | 后台运行与 macOS 菜单栏 | 关闭窗口时，进行中的任务转到后台；关闭大厅后留在菜单栏并从 Dock 隐藏。 [启动与切换](user-guide.md#启动与切换) |
 | DES-03 | 语言与外观 | 简体中文和 English；浅色、深色或跟随系统。 |
-| DES-04 | 安装、更新与退出 | 应用内检查、下载和校验更新，可回退手动换包。仅提供 Apple 芯片 macOS 26+ 安装包。核心依赖版本见 [README](../README.md)。第三方组件与许可见[第三方组件与对应源码](../THIRD-PARTY.md)。 [安装](user-guide.md#安装) · [检查更新](user-guide.md#检查更新) |
+| DES-04 | 安装、更新与退出 | 可选正式版或测试版通道，应用内检查、下载和校验更新，可回退手动换包。仅提供 Apple 芯片 macOS 26+ 安装包。核心依赖版本见 [README](../README.md)。第三方组件与许可见[第三方组件与对应源码](../THIRD-PARTY.md)。 [安装](user-guide.md#安装) · [检查更新](user-guide.md#检查更新) |
 | DES-05 | 错误提示 | 失败时用界面语言说明原因，原始堆栈只写日志。 [问题反馈](user-guide.md#问题反馈) |
 | DES-06 | 本机密钥库 | macOS 安装包启动时先解锁。可导入配置和静态密钥、查看授权状态、轮换密钥和撤销本机授权。OAuth 与终端 Pi 分开管理。 [本机密钥库](user-guide.md#本机密钥库) |
 

@@ -9,9 +9,9 @@ EnergyMind（简称 **EM**）是一个本地优先的桌面 AI Harness，专为*
 - **在桌面同窗协同。** 通过 **Semantic Computer Use（语义化桌面操作）**，EM 直接在内置高性能专业窗口里加载百万行数据、切换通道、缩放区间、摆好双游标。鼠标始终由你控制，你可以随时在同一个窗口亲手微调，再自动交回重算。
 - **离开工位也能调度。** 通过 **飞书 Bridge（远程桥接）**，你可以像使用云端助手一样，打开手机上的飞书私聊就能给工位电脑派任务、查内网、点审批、收产物。负责执行的是你自己那台电脑，它沿用原有的本地文件、CLI、MCP 与企业内网连接。
 
-[下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest) · [使用指南](docs/user-guide.md) · [完整功能清单](docs/features.md) · [产品与架构复盘](docs/articles/2026-12-07-energymind-local-first-desktop-agent.md)
+[下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.1) · [使用指南](docs/user-guide.md) · [完整功能清单](docs/features.md) · [产品与架构复盘](docs/articles/2026-12-07-energymind-local-first-desktop-agent.md)
 
-EnergyMind 1.0.0 · Apple 芯片 · macOS 26 及以上 · 桌面应用免费使用（按所选模型与第三方服务计费）
+EnergyMind 1.0.0-beta.1 · Apple 芯片 · macOS 26 及以上 · 桌面应用免费使用（按所选模型与第三方服务计费）
 
 ![EM 的应用大厅，显示 Harness、示波器、可视化、飞书连接、MCP 连接、邮件、技能、定时任务和多媒体](docs/media/app-hall.png)
 
@@ -88,7 +88,7 @@ macOS 版 Harness 可在对话中显示远程 MCP 工具提供的[只读结果�
 
 ## How｜选一件手头的工作试一次
 
-1. **安装应用。** 在搭载 Apple 芯片、运行 macOS 26 或更高版本的 Mac 上，下载并解压 macOS 安装包，将 `EnergyMind.app` 放进「应用程序」后打开。当前仅提供 Apple 芯片 macOS 安装包；桌面应用免费，模型与第三方服务按所选服务计费。在「帮助 → 关于 EnergyMind」中可以[查看更新说明和下载进度](docs/user-guide.md#检查更新)。各版本功能以发布说明为准。[下载安装包与发布说明](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest)
+1. **安装应用。** 在搭载 Apple 芯片、运行 macOS 26 或更高版本的 Mac 上，下载并解压 macOS 安装包，将 `EnergyMind.app` 放进「应用程序」后打开。当前仅提供 Apple 芯片 macOS 安装包；桌面应用免费，模型与第三方服务按所选服务计费。在「帮助 → 关于 EnergyMind」中可以[选择正式版或测试版更新通道、查看更新说明和下载进度](docs/user-guide.md#检查更新)。各版本功能以发布说明为准。[下载安装包与发布说明](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.1)
 2. **解锁本机密钥库。** 从首次正式发行起，macOS 安装包只使用内置的密钥库版 Pi，无需安装终端 Pi。首次启动设置主密码，已有默认库可直接解锁。要从旧版导入配置和静态密钥，请在建库时勾选导入。解锁后可从「全部应用 → 密钥库」查看授权状态、轮换密钥和撤销本机授权。[升级与授权说明](docs/user-guide.md#本机密钥库)
 3. **选择模型。** 在大厅打开「Harness」，从窗口底部的模型菜单登录自己的模型服务，或添加支持 OpenAI Responses API 或 Chat Completions 的企业网关。[自定义模型设置](docs/user-guide.md#自定义模型)
 

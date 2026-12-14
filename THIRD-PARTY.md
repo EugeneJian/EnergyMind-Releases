@@ -1,14 +1,14 @@
 # 第三方组件、许可与对应源码
 
-## EnergyMind 1.0.0 · Apple 芯片 · macOS 26 及以上
+## EnergyMind 1.0.0-beta.1 · Apple 芯片 · macOS 26 及以上
 
-从 [1.0.0](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0) 起，EnergyMind 启动时使用本机密钥库。从早期测试版迁移时，旧版不会提示升级到 1.0.0。请按[升级步骤](docs/user-guide.md#检查更新)手动替换应用，再按[密钥库说明](docs/user-guide.md#本机密钥库)迁移配置。安装应用只需下载安装包，使用发行页的 `SHA256SUMS.txt` 校验。
+从 [1.0.0-beta.1](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.1) 起，EnergyMind 启动时使用本机密钥库。从早期 5.x 版本迁移时，旧版不会提示升级到 1.x。请按[升级步骤](docs/user-guide.md#检查更新)手动替换应用，再按[密钥库说明](docs/user-guide.md#本机密钥库)迁移配置。安装应用只需下载安装包，使用发行页的 `SHA256SUMS.txt` 校验。
 
 在 Finder 中右键点击 `EnergyMind.app`，选择「显示包内容」，打开 `Contents/Resources/ThirdParty/`。随包的 `THIRD-PARTY-NOTICES.md` 列出组件版本和许可文件，`SOURCE-PROVENANCE.md` 记录源码来源。EnergyMind 自有软件的许可见 `Contents/Resources/LICENSE`。
 
 ### 源码下载与校验
 
-[下载第三方源码与重建材料](https://github.com/EugeneJian/EnergyMind-Releases/releases/download/v1.0.0/EnergyMind-1.0.0-ThirdParty-Sources.zip) · [下载对应的 SHA-256 清单](https://github.com/EugeneJian/EnergyMind-Releases/releases/download/v1.0.0/ThirdParty-SHA256SUMS.txt)
+[下载第三方源码与重建材料](https://github.com/EugeneJian/EnergyMind-Releases/releases/download/v1.0.0-beta.1/EnergyMind-1.0.0-beta.1-ThirdParty-Sources.zip) · [下载对应的 SHA-256 清单](https://github.com/EugeneJian/EnergyMind-Releases/releases/download/v1.0.0-beta.1/ThirdParty-SHA256SUMS.txt)
 
 将这两个文件放在同一目录。打开终端，进入该目录并运行 `shasum -a 256 -c ThirdParty-SHA256SUMS.txt`。解压后进入归档根目录，运行 `shasum -a 256 -c SOURCE-ARCHIVES.sha256` 校验内容。归档中的清单与随包的 `SOURCE-ARCHIVES.sha256` 相同。
 
