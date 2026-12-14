@@ -1,9 +1,9 @@
 # 比 Agent 更难的是底盘：EnergyMind 本地优先桌面 Harness 架构复盘
 
 **纯个人作品，从顺手的通用桌面工作台、手机飞书体验、可插拔专业软件，到用自动化门禁守住 9 万行架构底盘稳定**  
-Eugene Jian｜2026-12-07｜公开版本：macOS `v5.2.39`（[最新公开版本](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest)）
+Eugene Jian｜2026-12-07｜撰文时的测试版：macOS `v5.2.39`（[最新公开版本](https://github.com/EugeneJian/EnergyMind-Releases/releases)）
 
-[返回产品首页](../../README.md) · [下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest) · [使用指南](../user-guide.md)
+[返回产品首页](../../README.md) · [下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases) · [使用指南](../user-guide.md)
 
 ---
 
@@ -11,7 +11,7 @@ Eugene Jian｜2026-12-07｜公开版本：macOS `v5.2.39`（[最新公开版本]
 
 先交代一个很平常的背景：这是一个纯个人作品，没有团队，代码 100% 由 AI（Codex / Antigravity / Claude）实现。在今天的 AI 时代，不手写代码本身早就不稀奇了；真正难的，是在高频 AI 迭代下把**系统的架构底盘做稳、做收敛、长期不腐化**。虽然不写代码，但我每天大量的时间都在思考产品取舍、打磨体验、划清边界，以及让多模型反复做架构与风险排查。
 
-之所以累计到约 **9 万行 Python**，并不是 AI 灌水写了一个臃肿的聊天框，而是因为它是由 **10 个完整子应用与 14 个独立于界面的核心领域包**组成的桌面 Harness 套件（涵盖多活对话工作台、邮件客户端、百万行示波器、数据可视化、设备采集、飞书远程桥接与跨机同步等），配有约 **3,900 项自动化测试**，已完成 Apple Developer ID 签名与公证分发（[公开 macOS 发布页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v5.2.39)）。
+之所以累计到约 **9 万行 Python**，并不是 AI 灌水写了一个臃肿的聊天框，而是因为它是由 **10 个完整子应用与 14 个独立于界面的核心领域包**组成的桌面 Harness 套件（涵盖多活对话工作台、邮件客户端、百万行示波器、数据可视化、设备采集、飞书远程桥接与跨机同步等），配有约 **3,900 项自动化测试**，已完成 Apple Developer ID 签名与公证分发。
 
 ---
 
@@ -190,7 +190,7 @@ AI 产出速度极快，但同样有天然的“偷懒本能”：喜欢往已�
 
 ## 八、诚实的边界与结语
 
-把当前公开版（macOS Apple Silicon `v5.2.39`）**尚未闭环**的部分同样摆在台面上：
+把当时的测试版（macOS Apple Silicon `v5.2.39`）**尚未闭环**的部分同样摆在台面上：
 1. **依赖本机在线**：手机远程续接与审批建立在办公主机和消息桥在线的前提下，不是云端托管服务；
 2. **进程跨重启恢复仍在演进**：异常重启后本机数据库会安全收敛，但飞书侧旧卡片自动翻态与跨重启挂起续跑尚在后续规划；
 3. **跨机同步与加密边界**：两台实体 Mac 的完整 iCloud 双向冲突实测仍在补齐，且当前同步尚未引入客户端端到端加密；
@@ -206,5 +206,5 @@ AI 产出速度极快，但同样有天然的“偷懒本能”：喜欢往已�
 如果你也在做本地优先桌面 Harness、HITL 状态机，或复杂代码库的架构底盘治理，欢迎交流讨论。
 
 **公开可验证入口：**
-- 公开 macOS 安装包与发布说明（含校验和与许可清单）：[EnergyMind-Releases v5.2.39](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v5.2.39)
-- 最新公开版本：[EnergyMind-Releases Latest](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest)
+- 公开 macOS 安装包与发布说明（含校验和与许可清单）：[EnergyMind 最新公开版本](https://github.com/EugeneJian/EnergyMind-Releases/releases)
+- 最新公开版本：[EnergyMind-Releases](https://github.com/EugeneJian/EnergyMind-Releases/releases)
