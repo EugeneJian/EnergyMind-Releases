@@ -1,7 +1,7 @@
 # 比 Agent 更难的是底盘：EnergyMind 本地优先桌面 Harness 架构复盘
 
 **纯个人作品，从顺手的通用桌面工作台、手机飞书体验、可插拔专业软件，到用自动化门禁守住 9 万行架构底盘稳定**  
-Eugene Jian｜2026-12-07｜公开版本：macOS `v5.2.39`（[最新公开版本](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest)）
+Eugene Jian｜2026-12-07｜撰文时的测试版：macOS `v5.2.39`（[最新公开版本](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest)）
 
 [返回产品首页](../../README.md) · [下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases/latest) · [使用指南](../user-guide.md)
 
@@ -190,7 +190,7 @@ AI 产出速度极快，但同样有天然的“偷懒本能”：喜欢往已�
 
 ## 八、诚实的边界与结语
 
-把当前公开版（macOS Apple Silicon `v5.2.39`）**尚未闭环**的部分同样摆在台面上：
+把当时的测试版（macOS Apple Silicon `v5.2.39`）**尚未闭环**的部分同样摆在台面上：
 1. **依赖本机在线**：手机远程续接与审批建立在办公主机和消息桥在线的前提下，不是云端托管服务；
 2. **进程跨重启恢复仍在演进**：异常重启后本机数据库会安全收敛，但飞书侧旧卡片自动翻态与跨重启挂起续跑尚在后续规划；
 3. **跨机同步与加密边界**：两台实体 Mac 的完整 iCloud 双向冲突实测仍在补齐，且当前同步尚未引入客户端端到端加密；

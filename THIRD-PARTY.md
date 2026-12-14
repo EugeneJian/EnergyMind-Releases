@@ -1,22 +1,16 @@
 # 第三方组件、许可与对应源码
 
-## macOS 5.2.52 和 5.2.50
+## EnergyMind 1.0.0 · Apple 芯片 · macOS 26 及以上
 
-两版均适用于 Apple 芯片 Mac。请按系统版本选择安装包，并使用对应发行页的 `SHA256SUMS.txt` 校验应用。
+从 [1.0.0](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0) 起，EnergyMind 启动时使用本机密钥库。从早期测试版迁移时，旧版不会提示升级到 1.0.0。请按[升级步骤](docs/user-guide.md#检查更新)手动替换应用，再按[密钥库说明](docs/user-guide.md#本机密钥库)迁移配置。安装应用只需下载安装包，使用发行页的 `SHA256SUMS.txt` 校验。
 
-- **macOS 26 及以上**　[下载 5.2.52](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v5.2.52)。从 5.2.50 首次升级时，请完全退出 EnergyMind，手动下载并解压 `macOS26-arm64.zip` 结尾的安装包，替换「应用程序」中的旧版。[升级步骤](docs/user-guide.md#检查更新)
-- **macOS 14 或 15**　[下载或保留 5.2.50](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v5.2.50)。升级到 macOS 26 或更高版本后再安装 5.2.52。
-
-在 Finder 中右键点击 `EnergyMind.app`，选择「显示包内容」，打开 `Contents/Resources/ThirdParty/`。随包的 `THIRD-PARTY-NOTICES.md` 列出组件版本和许可文件，`SOURCE-PROVENANCE.md` 记录源码来源，`SOURCE-ARCHIVES.sha256` 列出上游归档的校验值。EnergyMind 自有软件的许可见 `Contents/Resources/LICENSE`。
+在 Finder 中右键点击 `EnergyMind.app`，选择「显示包内容」，打开 `Contents/Resources/ThirdParty/`。随包的 `THIRD-PARTY-NOTICES.md` 列出组件版本和许可文件，`SOURCE-PROVENANCE.md` 记录源码来源。EnergyMind 自有软件的许可见 `Contents/Resources/LICENSE`。
 
 ### 源码下载与校验
 
-两个版本共用部分组件。5.2.50 安装包内的历史下载地址如发生变化，请使用下面的链接。归档与应用分开提供，安装 EnergyMind 时无需下载源码。
+[下载第三方源码与重建材料](https://github.com/EugeneJian/EnergyMind-Releases/releases/download/v1.0.0/EnergyMind-1.0.0-ThirdParty-Sources.zip) · [下载对应的 SHA-256 清单](https://github.com/EugeneJian/EnergyMind-Releases/releases/download/v1.0.0/ThirdParty-SHA256SUMS.txt)
 
-- [5.2.52 和 5.2.50 共用的第三方源码与重建材料](https://github.com/EugeneJian/EnergyMind-Releases/releases/download/v5.2.52/EnergyMind-5.2.52-ThirdParty-Sources.zip)包含 Qt、PySide、Shiboken、GNU libiconv 与 lxml 扩展的构建材料、ELK 系列源码、certifi 的 CA 数据和 setuptools 中来自 validate-pyproject 的文件。
-- [5.2.50 运行时重建材料](https://github.com/EugeneJian/EnergyMind-Releases/releases/download/v5.2.52/EnergyMind-5.2.50-Runtime-Sources.zip)用于替换旧版运行时中静态链接的库。5.2.52 的 Pi 由 Node.js 运行，无需此归档。
-
-下载[源码归档校验清单](https://github.com/EugeneJian/EnergyMind-Releases/releases/download/v5.2.52/ThirdParty-SHA256SUMS.txt)，在下载目录执行 `shasum -a 256 文件名`，与清单里的同名条目核对。将两份归档分别解压，按各自 README 的说明校验和重建。5.2.50 随包清单记录的是当时的上游文件，外层 ZIP 使用上面的新清单。
+将这两个文件放在同一目录。打开终端，进入该目录并运行 `shasum -a 256 -c ThirdParty-SHA256SUMS.txt`。解压后进入归档根目录，运行 `shasum -a 256 -c SOURCE-ARCHIVES.sha256` 校验内容。归档中的清单与随包的 `SOURCE-ARCHIVES.sha256` 相同。
 
 ### 组件许可与替换
 
@@ -24,7 +18,6 @@
 - lxml 6.2.1 扩展静态链接 GNU libiconv 1.18（LGPL 2.1）。共用归档附带 lxml、原生库源码和补丁。修改库后可按归档内的构建说明重新链接扩展，并在本地应用副本中替换。
 - Eclipse ELK 和 elkjs 0.12.0 的源码按 EPL 2.0 提供。EMF、Xtext 和 Xtend 相关源码及 EPL 1.0 和 2.0 许可见 `elk-java/`。
 - certifi 中的 Mozilla CA 数据和 setuptools 中来自 validate-pyproject 的文件按 MPL 2.0 提供。请参阅各自的许可与 NOTICE 文件。
-- 5.2.50 的运行时使用 Bun 1.4.4，包含 WebKit 的 JavaScriptCore 和 TinyCC。相关文件适用 LGPL 等随附许可。可在可写副本中重建运行时、替换可执行文件并重新签名。
 
 ### 在自己的 Mac 上替换 Qt
 
