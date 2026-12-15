@@ -3,6 +3,8 @@
 **纯个人作品，从顺手的通用桌面工作台、手机飞书体验、可插拔专业软件，到用自动化门禁守住 9 万行架构底盘稳定**  
 Eugene Jian｜2026-12-07｜撰文时的测试版：macOS `v5.2.39`（[最新公开版本](https://github.com/EugeneJian/EnergyMind-Releases/releases)）
 
+> **版本说明**　本文保留 5.2.39 的实现记录。自 1.0.0 Beta 起，EnergyMind 使用[本机密钥库](../user-guide.md#本机密钥库)管理凭据。本文中关于系统钥匙串的说明适用于当时的版本。
+
 [返回产品首页](../../README.md) · [下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases) · [使用指南](../user-guide.md)
 
 ---

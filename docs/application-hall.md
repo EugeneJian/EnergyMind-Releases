@@ -1,19 +1,22 @@
 # 应用大厅
 
-打开 EnergyMind 后，点 **Harness** 开始对话，或直接打开子 App。可以在顶部搜索名称，也可以从「常用与运行中」回到已有窗口。
+打开 EnergyMind，创建或解锁[本机密钥库](user-guide.md#本机密钥库)后进入大厅。点 **Harness** 开始对话，或从「全部应用」打开子 App。可以在顶部搜索应用名称，也可以从「常用与运行中」回到已有窗口。
 
-![EnergyMind 应用大厅](media/app-hall.png)
+![EnergyMind 应用大厅示例](media/app-hall.png)
+
+图中未显示「密钥库」。在当前版本中，点「全部应用 → 密钥库」即可管理凭据。
 
 ## 主要入口
 
 | 入口 | 用途 |
 | --- | --- |
-| [Harness](user-guide.md#harness) | 开始或继续会话，用「＋」选择文件、技能、MCP 或 CLI。 |
+| [Harness](user-guide.md#harness) | 开始或继续会话，用「＋」选择文件、技能、MCP 或 CLI。点顶栏的[AI 搜索](user-guide.md#查找和提炼会话)找回历史讨论，搜索和追问不保存为新会话。 |
+| [密钥库](user-guide.md#本机密钥库) | 查看授权状态、轮换密钥或撤销本机授权。在「模型」中可[添加自定义模型](user-guide.md#自定义模型)，也可先保存草稿，稍后补录密钥。 |
 | [示波器](user-guide.md#示波器) | 打开录波文件，对比通道、测量游标间的变化或查找事件。 |
 | [可视化](user-guide.md#可视化) | 导入表格，分组汇总、下钻复核、标注图表并导出 PNG。 |
 | [邮件](user-guide.md#邮件) | 连接邮箱、查阅邮件、处理附件和起草回复。 |
 | [技能](user-guide.md#技能) | 查看和启停技能，导入、编辑和恢复自己的技能。 |
-| [飞书连接](user-guide.md#飞书) | 配置本机 `lark-cli` 账号，按需开启飞书远程桥接。 |
+| [飞书连接](user-guide.md#飞书) | 用 `lark-cli` 登录并开启远程桥接。保存机器人密钥后，重启桥接并自检，即可通过飞书 OpenAPI 更新任务卡片。 |
 | [MCP 连接](user-guide.md#mcp-连接) | 添加服务、检查工具、导入或导出不含密钥的连接清单。支持自动或预注册 OAuth、查询参数 API Key、Bearer Token 和自定义 HTTP 请求头。 |
 | [定时任务](user-guide.md#定时任务) | 管理本机定时计划，查看运行历史。 |
 
