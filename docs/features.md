@@ -2,9 +2,9 @@
 
 本文是 EnergyMind 公开版的功能目录：每项一句话说明能做什么、边界在哪里，并链接到说明它怎么用的地方。用法、数量上限和操作步骤只写在[使用指南](user-guide.md)；产品介绍和场景见 [README](../README.md)；产品与架构设计思路见[产品与架构复盘](articles/2026-12-07-energymind-local-first-desktop-agent.md)。
 
-**当前公开版本 1.0.0-beta.1（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
+**当前公开版本 1.0.0-beta.4（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
 
-- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.1)。
+- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.4)。
 - **支持范围**：当前不提供 Intel Mac、Windows 或 Linux 安装包。
 
 **标记说明。** 「试验」：已有实现，部分真实环境或双机场景仍在持续完善。「可选插件」：在「应用 → 内置插件」中单独启停，重启后生效。
@@ -48,8 +48,8 @@
 | 编号 | 功能 | 说明与边界 |
 |---|---|---|
 | SES-01 | 历史侧栏与批量整理 | 搜索、排序、文件夹、星标、归档和批量操作；运行中或等待确认的会话不能删除。 [Harness](user-guide.md#harness) |
-| SES-02 | 用自然语言整理 | 让 Harness 盘点、分类、改名和归档会话。 [查找和提炼会话](user-guide.md#查找和提炼会话) |
-| SES-03 | 离线全文检索与 AI 提炼 | 离线检索会话全文；提炼决定、待办和产物，每项可跳回原句。 [查找和提炼会话](user-guide.md#查找和提炼会话) |
+| SES-02 | 用自然语言整理 | 让 Harness 盘点、分类、改名和归档会话。桌面端查阅历史不占工具额度，批量删除时核对清单后一次确认。 [查找和提炼会话](user-guide.md#查找和提炼会话) |
+| SES-03 | AI 搜索、离线全文检索与提炼 | 可单独选择搜索模型，按原话、主题、消息时间或会话属性找回讨论、追问和核对原文。AI 搜索和本机检索均按会话显示话题卡，可切换片段、定位原文。搜索不保存为会话。可单独提炼决定、待办和产物。[查找和提炼会话](user-guide.md#查找和提炼会话) |
 | SES-04 | 稳定会话 ID | 改名、归档和同步后 ID 不变，可在其他对话中引用。 [查找和提炼会话](user-guide.md#查找和提炼会话) |
 | SES-05 | iCloud 会话同步（试验） | 签名 macOS 版可用，默认关闭；不是整个工作区的备份。 [多台 Mac 同步](user-guide.md#在多台-mac-间同步会话试验) |
 
@@ -82,7 +82,7 @@
 | CON-02 | 邮件桌面工作流与离线副本 | 收信、搜索、归档、关注和加密的离线副本。 [邮件](user-guide.md#邮件) |
 | CON-03 | 邮件交给 Harness 与带附件草稿 | 附件先经安全检查再交给 Harness；Harness 只起草，发送须在邮件窗口确认。 [邮件](user-guide.md#邮件) |
 | CON-04 | 飞书连接与远程桥接 | 用你自己的 `lark-cli` 账号，在个人飞书私聊中委派任务、追问和审批。 [飞书](user-guide.md#飞书) |
-| CON-05 | 飞书任务卡与会话命令 | 任务卡显示设备与模型；`/model`、`/thinking`、`/sessions` 命令。 [飞书](user-guide.md#飞书) |
+| CON-05 | 飞书任务卡与会话命令 | 任务卡显示设备、模型和执行进度，和桌面预览同步显示仍在等待的工具与无进展时长。支持 `/status`、`/model`、`/thinking` 和 `/sessions`。 [飞书](user-guide.md#飞书) |
 | CON-06 | MCP 连接 | 添加远程服务，按中文名或用途从 Harness「＋ → MCP」选择。支持自动 OAuth、预注册 OAuth、查询参数 API Key、Bearer Token 和自定义 HTTP 请求头。可按连接设置免确认工具。Harness 可预填连接草稿、修改名称和用途说明。连接清单可导入、导出，凭据由本机管理。 [MCP 连接](user-guide.md#mcp-连接) |
 | BIZ-01 | 企业服务接入 | 为不同环境分别添加 MCP 连接，按需搭配个人技能查询产品和配置方案。 [MCP 连接](user-guide.md#mcp-连接) |
 | SCH-01 | 本地定时任务（试验） | 在对话中申请、逐项确认后按时运行；无人值守时权限受限。不是关机后仍运行的云端调度。 [定时任务](user-guide.md#定时任务) |
