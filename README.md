@@ -11,9 +11,9 @@ EnergyMind（简称 **EM**）是一个本地优先的桌面 AI Harness，专为*
 - **在桌面同窗协同。** 通过 **Semantic Computer Use（语义化桌面操作）**，EM 直接在内置高性能专业窗口里加载百万行数据、切换通道、缩放区间、摆好双游标。鼠标始终由你控制，你可以随时在同一个窗口亲手微调，再自动交回重算。
 - **离开工位也能调度。** 通过 **飞书 Bridge（远程桥接）**，你可以像使用云端助手一样，打开手机上的飞书私聊就能给工位电脑派任务、查内网、点审批、收产物。负责执行的是你自己那台电脑，它沿用原有的本地文件、CLI、MCP 与企业内网连接。
 
-[下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.4) · [使用指南](docs/user-guide.md) · [完整功能清单](docs/features.md) · [产品与架构复盘](docs/articles/2026-12-07-energymind-local-first-desktop-agent.md)
+[下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.5) · [使用指南](docs/user-guide.md) · [完整功能清单](docs/features.md) · [产品与架构复盘](docs/articles/2026-12-07-energymind-local-first-desktop-agent.md)
 
-EnergyMind 1.0.0-beta.4 · Apple 芯片 · macOS 26 及以上 · 桌面应用免费使用（按所选模型与第三方服务计费）
+EnergyMind 1.0.0-beta.5 · Apple 芯片 · macOS 26 及以上 · 桌面应用免费使用（按所选模型与第三方服务计费）
 
 ![EM 的应用大厅，显示 Harness、示波器、可视化、飞书连接、MCP 连接、邮件、技能、定时任务和多媒体](docs/media/app-hall.png)
 
@@ -52,6 +52,8 @@ EM 先在右侧示波器摆好双游标。你手动移动游标 1，回到左侧
 飞书进度卡、桌面只读预览和管家查询都使用 Harness 的执行状态。工具开始、结束和审批等关键事件即时更新。同一任务有多项待审批时，处理完最后一项才解除等待提示。连续 5 秒没有新事件时显示等待状态，此后每 15 秒刷新一次。卡片刷新不会重置超时计时。
 
 在「飞书连接」保存机器人的 `App Secret` 并重启远程桥接，可通过飞书 OpenAPI 长连接接收消息和审批点击，直接更新原卡。登录和启动时的账号检查仍沿用 `lark-cli`，运行中刷新卡片和处理审批无需启动 CLI 子进程。
+
+飞书连接按 UTF-8 读取 `lark-cli` 的账号信息和错误提示。系统默认编码为 GBK 时也能使用中文账号名，无需更改区域设置。
 
 也可以从「密钥库 → 飞书机器人 → 添加机器人」打开「飞书连接」。机器人的密钥保存在 EM 本机加密库中，可在密钥库中查看保存状态、轮换密钥或撤销本机授权。变更后请重启桥接并自检。
 
@@ -96,11 +98,11 @@ macOS 版 Harness 可在对话中显示远程 MCP 工具提供的[只读结果�
 
 ## How｜选一件手头的工作试一次
 
-**当前公开版本为 1.0.0-beta.4（构建 1003）。** 已安装早期 1.0.0 测试版时，在「帮助 → 关于 EnergyMind」选择测试版通道，点「检查更新」。更新后用原主密码解锁，在「关于 EnergyMind」核对版本和构建号。正式版通道跳过 Beta。
+**1.0.0-beta.5（构建 1004）** 支持通过浏览器登录兼容的 Responses 网关，并按账号权限列出可用模型。打开密钥库管理窗口时需复验主密码。已安装早期 1.0.0 测试版时，在「帮助 → 关于 EnergyMind」选择测试版通道，点「检查更新」。更新后用原主密码解锁，在「关于 EnergyMind」核对版本和构建号。正式版通道跳过 Beta。
 
-1. **安装应用。** 在搭载 Apple 芯片、运行 macOS 26 或更高版本的 Mac 上，下载并解压 macOS 安装包，将 `EnergyMind.app` 放进「应用程序」后打开。当前仅提供 Apple 芯片 macOS 安装包；桌面应用免费，模型与第三方服务按所选服务计费。在「帮助 → 关于 EnergyMind」中可以[选择正式版或测试版更新通道、查看更新说明和下载进度](docs/user-guide.md#检查更新)。各版本功能以发布说明为准。[下载安装包与发布说明](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.4)
-2. **解锁本机密钥库。** macOS 安装包只使用内置的密钥库版 Pi，无需安装终端 Pi。首次启动设置主密码，创建空密钥库。已有密钥库可用原主密码解锁。解锁后可从「全部应用 → 密钥库」查看授权状态、轮换密钥和撤销本机授权。[升级与授权说明](docs/user-guide.md#本机密钥库)
-3. **选择模型。** 从 Harness 底部的模型菜单登录模型服务。使用兼容 OpenAI Responses API 或 Chat Completions 的网关时，可在「密钥库 → 模型 → 增加模型」填写配置，也可让 Harness 预填。新供应商的密钥可稍后补录，验证通过后从模型菜单选择。[自定义模型设置](docs/user-guide.md#自定义模型)
+1. **安装应用。** 在搭载 Apple 芯片、运行 macOS 26 或更高版本的 Mac 上，下载并解压 macOS 安装包，将 `EnergyMind.app` 放进「应用程序」后打开。当前仅提供 Apple 芯片 macOS 安装包；桌面应用免费，模型与第三方服务按所选服务计费。在「帮助 → 关于 EnergyMind」中可以[选择正式版或测试版更新通道、查看更新说明和下载进度](docs/user-guide.md#检查更新)。各版本功能以发布说明为准。[下载安装包与发布说明](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.5)
+2. **解锁本机密钥库。** macOS 安装包只使用内置的密钥库版 Pi，无需安装终端 Pi。首次启动设置主密码，创建空密钥库。已有密钥库可用原主密码解锁。每次从「全部应用 → 密钥库」打开管理窗口，都需再次输入主密码，验证通过后可查看授权状态、轮换密钥或撤销本机授权。[升级与授权说明](docs/user-guide.md#本机密钥库)
+3. **选择模型。** 从 Harness 底部的模型菜单登录模型服务。使用兼容 OpenAI Responses API 或 Chat Completions 的网关时，可在「密钥库 → 模型 → 增加模型」填写配置，也可让 Harness 预填或先保存草稿。默认使用 API Key。支持自动发现的 Responses 网关可选「OAuth 登录」，填写基础地址和一个模型 ID 后在浏览器授权。Harness 会按账号列出网关提供的型号，自动识别目录中声明的图片输入、工具调用和思考强度，无需逐个添加或发送测试图片。可在本机按型号关闭图片输入。工具仍按原规则[请求确认](docs/user-guide.md#需要你确认的操作)。[自定义模型设置](docs/user-guide.md#自定义模型)
 
 **升级说明**　解锁后沿用原来的设置、会话、附件和技能。密钥库仅在本机保存，不改变已有的同步选择。模型、MCP 和邮箱的 OAuth 需要在 EM 单独授权，普通终端 Pi 继续使用自己的登录。
 
