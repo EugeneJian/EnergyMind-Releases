@@ -2,9 +2,9 @@
 
 本文是 EnergyMind 公开版的功能目录：每项一句话说明能做什么、边界在哪里，并链接到说明它怎么用的地方。用法、数量上限和操作步骤只写在[使用指南](user-guide.md)；产品介绍和场景见 [README](../README.md)；产品与架构设计思路见[产品与架构复盘](articles/2026-12-07-energymind-local-first-desktop-agent.md)。
 
-**当前公开版本 1.0.0-beta.8（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
+**当前公开版本 1.0.0-beta.9（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
 
-- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.8)。
+- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.9)。
 - **支持范围**：当前不提供 Intel Mac、Windows 或 Linux 安装包。
 
 **标记说明。** 「试验」：已有实现，部分真实环境或双机场景仍在持续完善。「可选插件」：在「应用 → 内置插件」中单独启停，重启后生效。
@@ -42,7 +42,7 @@
 | HAR-04 | 多模型与企业网关 | 可登录模型服务商，或在密钥库添加兼容 OpenAI 的模型。新供应商可先保存草稿，再填写 API Key 或通过浏览器授权。Responses 网关支持时，Harness 按 OAuth 账号同步型号，自动识别图片输入、工具调用和可选思考强度。支持逐个调用工具和按型号在本机关闭图片输入。 [自定义模型](user-guide.md#自定义模型) |
 | HAR-05 | 视觉、附件与渲染 | 图片和文件附件、视觉能力验证、Markdown 输入与渲染；把 Harness 窗口保存为 PNG。 [Harness](user-guide.md#harness) |
 | HAR-06 | 技能 / MCP / CLI 选择、工具额度与工作区 | 在「＋」菜单为单条提问各选一项技能、MCP 和 CLI，用 `@` 引用文件；每个问题有工具调用额度；每个会话有自己的文件夹，不自动清理。 [Harness](user-guide.md#harness) · [对话文件夹](user-guide.md#对话文件夹) |
-| HAR-07 | 长会话续接 | 长任务运行时查看上下文用量，空闲时用模型菜单或 `/compact` 生成摘要，在原会话继续。 [长会话续接](user-guide.md#长会话续接) |
+| HAR-07 | 长会话续接 | 在模型菜单查看当前上下文、累计用量和缓存读取占比。空闲时用菜单或 `/compact` 生成摘要，继续对话时可回查当前会话的原话。 [长会话续接](user-guide.md#长会话续接) |
 
 ## 03｜会话检索、整理与多设备同步
 
