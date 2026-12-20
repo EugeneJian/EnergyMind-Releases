@@ -2,9 +2,9 @@
 
 本文是 EnergyMind 公开版的功能目录：每项一句话说明能做什么、边界在哪里，并链接到说明它怎么用的地方。用法、数量上限和操作步骤只写在[使用指南](user-guide.md)；产品介绍和场景见 [README](../README.md)；产品与架构设计思路见[产品与架构复盘](articles/2026-12-07-energymind-local-first-desktop-agent.md)。
 
-**当前公开版本 1.0.0-beta.7（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
+**当前公开版本 1.0.0-beta.8（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
 
-- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.7)。
+- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-beta.8)。
 - **支持范围**：当前不提供 Intel Mac、Windows 或 Linux 安装包。
 
 **标记说明。** 「试验」：已有实现，部分真实环境或双机场景仍在持续完善。「可选插件」：在「应用 → 内置插件」中单独启停，重启后生效。
@@ -42,6 +42,7 @@
 | HAR-04 | 多模型与企业网关 | 可登录模型服务商，或在密钥库添加兼容 OpenAI 的模型。新供应商可先保存草稿，再填写 API Key 或通过浏览器授权。Responses 网关支持时，Harness 按 OAuth 账号同步型号，自动识别图片输入、工具调用和可选思考强度。支持逐个调用工具和按型号在本机关闭图片输入。 [自定义模型](user-guide.md#自定义模型) |
 | HAR-05 | 视觉、附件与渲染 | 图片和文件附件、视觉能力验证、Markdown 输入与渲染；把 Harness 窗口保存为 PNG。 [Harness](user-guide.md#harness) |
 | HAR-06 | 技能 / MCP / CLI 选择、工具额度与工作区 | 在「＋」菜单为单条提问各选一项技能、MCP 和 CLI，用 `@` 引用文件；每个问题有工具调用额度；每个会话有自己的文件夹，不自动清理。 [Harness](user-guide.md#harness) · [对话文件夹](user-guide.md#对话文件夹) |
+| HAR-07 | 长会话续接 | 长任务运行时查看上下文用量，空闲时用模型菜单或 `/compact` 生成摘要，在原会话继续。 [长会话续接](user-guide.md#长会话续接) |
 
 ## 03｜会话检索、整理与多设备同步
 
@@ -81,7 +82,7 @@
 | CON-01 | 企业邮箱接入 | IMAP/SMTP、Exchange 365（Microsoft Graph）和 Exchange Server（EWS），多账号。 [邮件](user-guide.md#邮件) |
 | CON-02 | 邮件桌面工作流与离线副本 | 收信、搜索、归档、关注和加密的离线副本。 [邮件](user-guide.md#邮件) |
 | CON-03 | 邮件交给 Harness 与带附件草稿 | 附件先经安全检查再交给 Harness；Harness 只起草，发送须在邮件窗口确认。 [邮件](user-guide.md#邮件) |
-| CON-04 | 飞书连接与远程桥接 | 用自己的 `lark-cli` 账号登录，在私聊中委派任务、追问和审批。配置机器人密钥并重启桥接后，可通过长连接接收消息和审批，使用 OpenAPI 更新卡片。 [飞书](user-guide.md#飞书) |
+| CON-04 | 飞书连接与远程桥接 | 用自己的 `lark-cli` 账号登录，在私聊中委派任务、追问和审批。配置机器人密钥并重启桥接后，可通过长连接接收消息和审批，使用 OpenAPI 更新卡片。 可审批 Excel、Word 修订副本并回桌面复核。 [飞书](user-guide.md#飞书) · [受控文件副本](user-guide.md#受控文件副本) |
 | CON-05 | 飞书任务卡与会话命令 | 任务卡显示设备、模型和执行进度，和桌面预览同步显示仍在等待的工具与无进展时长。支持 `/status`、`/model`、`/thinking` 和 `/sessions`。 [飞书](user-guide.md#飞书) |
 | CON-06 | MCP 连接 | 添加远程服务，按中文名或用途从 Harness「＋ → MCP」选择。支持自动 OAuth、预注册 OAuth、查询参数 API Key、Bearer Token 和自定义 HTTP 请求头。可按连接设置免确认工具。Harness 可预填连接草稿、修改名称和用途说明。连接清单可导入、导出，凭据由本机管理。 [MCP 连接](user-guide.md#mcp-连接) |
 | CON-07 | MCP App 只读卡片 | 支持的远程工具可在 macOS 对话中显示卡片、放大阅读，并在本机加密保存近期卡片供离线重看。历史卡片不参与同步。[只读结果卡片](user-guide.md#只读结果卡片) |
