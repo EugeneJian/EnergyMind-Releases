@@ -2,9 +2,9 @@
 
 本文是 EnergyMind 公开版的功能目录：每项一句话说明能做什么、边界在哪里，并链接到说明它怎么用的地方。用法、数量上限和操作步骤只写在[使用指南](user-guide.md)；产品介绍和场景见 [README](../README.md)；产品与架构设计思路见[产品与架构复盘](articles/2026-12-07-energymind-local-first-desktop-agent.md)。
 
-**当前公开版本 1.0.0-rc.1（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
+**当前公开版本 1.0.0-rc.2（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
 
-- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.1)。
+- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.2)。
 - **支持范围**：当前不提供 Intel Mac、Windows 或 Linux 安装包。
 
 **标记说明。** 「试验」：已有实现，部分真实环境或双机场景仍在持续完善。「可选插件」：在「应用 → 内置插件」中单独启停，重启后生效。
@@ -39,7 +39,7 @@
 | HAR-01 | Agent 编排 | 多轮任务共享上下文，串联查找、计算、出图、制作文档和起草。随包 Runtime 是 Pi，暂无其他生产 Runtime。 [Harness](user-guide.md#harness) |
 | HAR-02 | 多会话并行与只读浏览 | 多个会话同时运行；其余历史会话可只读浏览。 [Harness](user-guide.md#harness) |
 | HAR-03 | 交互控制与后台运行 | 流式回答、插话、排队追问、Esc 立即中断；关闭窗口后任务留在后台。 [Harness](user-guide.md#harness) |
-| HAR-04 | 多模型与企业网关 | 可登录模型服务商，或在密钥库添加兼容 OpenAI 的模型。新供应商可先保存草稿，再填写 API Key 或通过浏览器授权。Responses 网关支持时，Harness 按 OAuth 账号同步型号，自动识别图片输入、工具调用和可选思考强度。支持逐个调用工具和按型号在本机关闭图片输入。 [自定义模型](user-guide.md#自定义模型) |
+| HAR-04 | 多模型与企业网关 | 可登录模型服务商，或在密钥库添加兼容 OpenAI 的模型。新供应商可先保存草稿，再填写 API Key 或通过浏览器授权。Responses 网关支持时，Harness 按 OAuth 账号同步型号，自动识别图片输入、工具调用和可选思考强度。同一轮可提出多个工具调用，逐项审批。可按型号在本机关闭图片输入。 [自定义模型](user-guide.md#自定义模型) |
 | HAR-05 | 视觉、附件与渲染 | 图片和文件附件、视觉能力验证、Markdown 输入与渲染；把 Harness 窗口保存为 PNG。 [Harness](user-guide.md#harness) |
 | HAR-06 | 技能 / MCP / CLI 选择、工具额度与工作区 | 在「＋」菜单为单条提问各选一项技能、MCP 和 CLI，用 `@` 引用文件；每个问题有工具调用额度；每个会话有自己的文件夹，不自动清理。 [Harness](user-guide.md#harness) · [对话文件夹](user-guide.md#对话文件夹) |
 | HAR-07 | 长会话续接 | 点模型名旁的圆环查看当前上下文、累计用量和缓存读取占比。空闲时用菜单或 `/compact` 生成摘要，继续对话时可回查当前会话的原话。 [长会话续接](user-guide.md#长会话续接) |
@@ -72,7 +72,7 @@
 | OFF-03 | PowerPoint | 读取和生成可编辑的 PPTX，支持模板版式。 [办公文件](user-guide.md#办公文件) |
 | OFF-04 | PDF 与 HTML 打印 | 提取、拆分、合并、填表，扫描页交给视觉模型；HTML 打印为 PDF。只处理未加密的 PDF，不改写已有正文。 [办公文件](user-guide.md#办公文件) |
 | OFF-05 | Mermaid 离线绘图 | 用自然语言画图和改图，离线预览和导出。 [Mermaid](user-guide.md#mermaid) |
-| MED-01 | 多媒体工作室（可选插件） | OpenAI 和 OpenAI 兼容服务的生图、参考图编辑和语音合成；收费生成需确认。 [会话内生图与语音](user-guide.md#会话内生图与语音) |
+| MED-01 | 多媒体工作室（可选插件） | OpenAI 和 OpenAI 兼容服务的生图、参考图编辑和语音合成；每个问题的前 10 次生成直接执行，之后每次确认。 [会话内生图与语音](user-guide.md#会话内生图与语音) |
 | MED-02 | Harness 语音输入（可选插件） | 系统录音，由 ASR 接口转写后插入输入框；未配置 ASR 时不显示。暂无离线语音识别。 |
 
 ## 06｜通用办公连接与本地定时任务
