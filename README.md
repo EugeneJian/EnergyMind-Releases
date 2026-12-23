@@ -1,7 +1,7 @@
 # EnergyMind（EM）
 
 <!-- core-versions -->
-![EM 1.0.0-rc.2](https://img.shields.io/badge/EM-1.0.0--rc.2-087f8c) ![Pi 1.11.0](https://img.shields.io/badge/Pi-1.11.0-6750a4) ![Qt & PySide6 6.12.1](https://img.shields.io/badge/Qt%20%26%20PySide6-6.12.1-217346) ![pyqtgraph 0.14.0](https://img.shields.io/badge/pyqtgraph-0.14.0-1565c0) ![Mermaid 12.4.1](https://img.shields.io/badge/Mermaid-12.4.1-b62669)
+![EM 1.0.0-rc.3](https://img.shields.io/badge/EM-1.0.0--rc.3-087f8c) ![Pi 1.11.0](https://img.shields.io/badge/Pi-1.11.0-6750a4) ![Qt & PySide6 6.12.1](https://img.shields.io/badge/Qt%20%26%20PySide6-6.12.1-217346) ![pyqtgraph 0.14.0](https://img.shields.io/badge/pyqtgraph-0.14.0-1565c0) ![Mermaid 12.4.1](https://img.shields.io/badge/Mermaid-12.4.1-b62669)
 
 EnergyMind（简称 **EM**）是一个本地优先的桌面 AI Harness，专为**百万行重型数据交互复核**与**企业内网 / 本机工具远程调度**而建。任务在你自己的电脑上执行，工位上同窗协同，离开工位也能通过手机飞书派活。
 
@@ -11,9 +11,9 @@ EnergyMind（简称 **EM**）是一个本地优先的桌面 AI Harness，专为*
 - **在桌面同窗协同。** 通过 **Semantic Computer Use（语义化桌面操作）**，EM 直接在内置高性能专业窗口里加载百万行数据、切换通道、缩放区间、摆好双游标。鼠标始终由你控制，你可以随时在同一个窗口亲手微调，再自动交回重算。
 - **离开工位也能调度。** 通过 **飞书 Bridge（远程桥接）**，你可以像使用云端助手一样，打开手机上的飞书私聊就能给工位电脑派任务、查内网、点审批、收产物。负责执行的是你自己那台电脑，它沿用原有的本地文件、CLI、MCP 与企业内网连接。
 
-[下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.2) · [使用指南](docs/user-guide.md) · [完整功能清单](docs/features.md) · [产品与架构复盘](docs/articles/2026-12-07-energymind-local-first-desktop-agent.md)
+[下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.3) · [使用指南](docs/user-guide.md) · [完整功能清单](docs/features.md) · [产品与架构复盘](docs/articles/2026-12-07-energymind-local-first-desktop-agent.md)
 
-EnergyMind 1.0.0-rc.2 · Apple 芯片 · macOS 26 及以上 · 桌面应用免费使用（按所选模型与第三方服务计费）
+EnergyMind 1.0.0-rc.3 · Apple 芯片 · macOS 26 及以上 · 桌面应用免费使用（按所选模型与第三方服务计费）
 
 ![EM 的应用大厅，显示 Harness、示波器、可视化、飞书连接、MCP 连接、邮件、技能、定时任务和多媒体](docs/media/app-hall.png)
 
@@ -51,6 +51,8 @@ EM 先在右侧示波器摆好双游标。你手动移动游标 1，回到左侧
 
 飞书进度卡、桌面只读预览和管家查询都使用 Harness 的执行状态。工具开始、结束和审批等关键事件即时更新。同一任务有多项待审批时，处理完最后一项才解除等待提示。连续 5 秒没有新事件时显示等待状态，此后每 15 秒刷新一次。卡片刷新不会重置超时计时。
 
+**从电脑开始的任务也能在手机上审批。** Bridge 在线时，桌面新发起的普通工具审批和定时任务申请会自动发到你和机器人的飞书私聊。电脑和飞书共用同一张审批单，先收到的有效决定生效。桌面收起待办，飞书原卡保留结果、处理渠道、时间和单号。工具继续在原会话执行，定时任务按确认的计划运行。卡片详情可能含命令、路径、工具参数或计划内容，哪些操作只在电脑确认见[飞书审批说明](docs/user-guide.md#飞书)。不想被打扰时，可在「飞书连接」关闭「桌面审批同步到飞书」。
+
 发送任务结果时，只有收到飞书消息 ID 才会标记为已送达。缺少回执时显示送达状态未知，补送沿用原消息的去重标识。
 
 同一数据目录一次只能启动一个飞书桥接。切换实例时，请先停止原桥接，等后台任务退出后再启动。
@@ -80,7 +82,7 @@ macOS 版 Harness 可在对话中显示远程 MCP 工具提供的[只读结果�
 | 方式 | EM 怎样调用 |
 | --- | --- |
 | **Semantic Computer Use / Live App** | 面向 EM 内置专业子 App。AI 读取实时窗口状态并调用语义动作，如在示波器切通道、缩时间窗、摆双游标，在可视化按维度下钻，或在邮件窗口定位草稿。[与子 App 协同](docs/user-guide.md#三与子-app-协同) |
-| **MCP** | 在「MCP 连接」填写连接名称（支持中文）和服务方提供的 HTTPS 地址，选择自动 OAuth、预注册 OAuth、查询参数 API Key、Bearer Token 或自定义 HTTP 请求头，再从 Harness 的「＋ → MCP」选择。Harness 可预填连接草稿、修改名称和用途说明。改名保留原有授权。跨设备可用 JSON 导入导出连接定义，凭据和免确认设置留在本机。Pi 内置客户端连接服务，Harness 按工具规则[确认操作](docs/user-guide.md#需要你确认的操作)并记录审批结果，可为单条连接选择免确认工具。[MCP 连接指南](docs/user-guide.md#mcp-连接) |
+| **MCP** | 在「MCP 连接」填写连接名称（支持中文）和服务方提供的 HTTPS 地址，选择无需认证、自动 OAuth、预注册 OAuth、查询参数 API Key、Bearer Token 或自定义 HTTP 请求头，再从 Harness 的「＋ → MCP」选择。Harness 可预填连接草稿、修改名称和用途说明。改名保留原有授权。跨设备可用 JSON 导入导出连接定义，凭据和免确认设置留在本机。Pi 内置客户端连接服务，Harness 按工具规则[确认操作](docs/user-guide.md#需要你确认的操作)并记录审批结果，可为单条连接选择免确认工具。[MCP 连接指南](docs/user-guide.md#mcp-连接) |
 | **CLI** | Harness 通过 Bash 调用本机已安装并授权的命令行工具，例如用 `lark-cli` 读飞书文档与表格、用 Obsidian CLI 沉淀笔记，或调用其他本机工程工具。 |
 
 ### 典型场景：从重型数据复核到内网远程交付
@@ -108,15 +110,15 @@ macOS 版 Harness 可在对话中显示远程 MCP 工具提供的[只读结果�
 
 ## How｜选一件手头的工作试一次
 
-**1.0.0-rc.2（构建 1010）** 是 1.0 的第二个候选版。长对话打开时先显示最新几轮，轮次再多也不会变慢。正在打字时弹出确认卡，空格和回车不会误拒，草稿会保留。飞书连接可以逐项自检，需要处理的项目旁有对应的按钮。内置的 Pi 升级到 1.11.0。
+**1.0.0-rc.3（构建 1011）** 是 1.0 的第三个候选版。打开 Harness 时先显示会话列表和最近一次会话，不用等 Pi 启动。回答里画图时画面不再跳动，深色窗口里的 Mermaid 图文字清晰。飞书 Bridge 在线时，桌面的工具审批和定时任务申请也能在手机上处理，不想被打扰时可以关闭。MCP 连接可选「无需认证」，连不上时会说明原因并在下次提问时重连。
 
 从 beta.7 或更早版本升级且需保留回退能力时，请先退出 EnergyMind，备份[飞书桥接数据](docs/user-guide.md#受控文件副本)。已安装早期 1.0.0 测试版的用户可在「帮助 → 关于 EnergyMind」选择测试版通道，点「检查更新」。更新后用原主密码解锁，在「关于 EnergyMind」核对版本和构建号。正式版通道跳过 Beta 和 RC。
 
-1. **安装应用。** 在搭载 Apple 芯片、运行 macOS 26 或更高版本的 Mac 上，下载并解压 macOS 安装包，将 `EnergyMind.app` 放进「应用程序」后打开。当前仅提供 Apple 芯片 macOS 安装包；桌面应用免费，模型与第三方服务按所选服务计费。在「帮助 → 关于 EnergyMind」中可以[选择正式版或测试版更新通道、查看更新说明和下载进度](docs/user-guide.md#检查更新)。各版本功能以发布说明为准。[下载安装包与发布说明](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.2)
+1. **安装应用。** 在搭载 Apple 芯片、运行 macOS 26 或更高版本的 Mac 上，下载并解压 macOS 安装包，将 `EnergyMind.app` 放进「应用程序」后打开。当前仅提供 Apple 芯片 macOS 安装包；桌面应用免费，模型与第三方服务按所选服务计费。在「帮助 → 关于 EnergyMind」中可以[选择正式版或测试版更新通道、查看更新说明和下载进度](docs/user-guide.md#检查更新)。各版本功能以发布说明为准。[下载安装包与发布说明](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.3)
 2. **解锁本机密钥库。** macOS 安装包只使用内置的密钥库版 Pi，无需安装终端 Pi。首次启动设置主密码，创建空密钥库。已有密钥库可用原主密码解锁。每次从「全部应用 → 密钥库」打开管理窗口，都需再次输入主密码，验证通过后可查看授权状态、轮换密钥或撤销本机授权。[升级与授权说明](docs/user-guide.md#本机密钥库)
 3. **选择模型。** 从 Harness 底部的模型菜单登录模型服务。使用兼容 OpenAI Responses API 或 Chat Completions 的网关时，可在「密钥库 → 模型 → 增加模型」填写配置，也可让 Harness 预填或先保存草稿。默认使用 API Key。支持自动发现的 Responses 网关可选「OAuth 登录」，填写基础地址和一个模型 ID 后在浏览器授权。Harness 会按账号列出网关提供的型号，自动识别目录中声明的图片输入、工具调用和思考强度，无需逐个添加或发送测试图片。可在本机按型号关闭图片输入。同轮可有多个工具调用，逐项按原规则[请求确认](docs/user-guide.md#需要你确认的操作)。[自定义模型设置](docs/user-guide.md#自定义模型)
 
-**打开 Harness**　大厅会在后台预读技能。打开 Harness 时先显示窗口，等 Pi 核对技能和工具后再启用输入框。模型菜单先显示本机加密保存的目录。已登录的网关各自刷新，使用其他模型时无需等待无关网关。
+**打开 Harness**　大厅会在后台预读技能和会话目录，不启动 Pi。打开 Harness 时先显示会话列表和最近一次会话的内容，等 Pi 核对技能和工具后再启用输入框。模型菜单先显示本机加密保存的目录。已登录的网关各自刷新，使用其他模型时无需等待无关网关。
 
 **自定义 Responses 对话**　API Key 和 OAuth 共用同一套消息处理。进度单独显示，复制和交付只取正文。正常拒答保留原文和已知用量，不重试或执行工具。已核验的部分回答可手动发送「继续」。OAuth 网关还可按账号目录调整回答预算，仅在明确确认尚未推理且允许恢复时补发请求。[与直连的差异和超限处理](docs/user-guide.md#自定义模型)
 
