@@ -1,7 +1,7 @@
 # EnergyMind（EM）
 
 <!-- core-versions -->
-![EM 1.0.0-rc.5](https://img.shields.io/badge/EM-1.0.0--rc.5-087f8c) ![Pi 1.11.0](https://img.shields.io/badge/Pi-1.11.0-6750a4) ![Qt & PySide6 6.12.1](https://img.shields.io/badge/Qt%20%26%20PySide6-6.12.1-217346) ![pyqtgraph 0.14.0](https://img.shields.io/badge/pyqtgraph-0.14.0-1565c0) ![Mermaid 12.4.1](https://img.shields.io/badge/Mermaid-12.4.1-b62669)
+![EM 1.0.0-rc.6](https://img.shields.io/badge/EM-1.0.0--rc.6-087f8c) ![Pi 1.11.0](https://img.shields.io/badge/Pi-1.11.0-6750a4) ![Qt & PySide6 6.12.1](https://img.shields.io/badge/Qt%20%26%20PySide6-6.12.1-217346) ![pyqtgraph 0.14.0](https://img.shields.io/badge/pyqtgraph-0.14.0-1565c0) ![Mermaid 12.4.1](https://img.shields.io/badge/Mermaid-12.4.1-b62669)
 
 EnergyMind（简称 **EM**）是一个本地优先的桌面 AI Harness，专为**百万行重型数据交互复核**与**企业内网 / 本机工具远程调度**而建。任务在你自己的电脑上执行，工位上同窗协同，离开工位也能通过手机飞书派活。
 
@@ -11,9 +11,9 @@ EnergyMind（简称 **EM**）是一个本地优先的桌面 AI Harness，专为*
 - **在桌面同窗协同。** 通过 **Semantic Computer Use（语义化桌面操作）**，EM 直接在内置高性能专业窗口里加载百万行数据、切换通道、缩放区间、摆好双游标。鼠标始终由你控制，你可以随时在同一个窗口亲手微调，再自动交回重算。
 - **离开工位也能调度。** 通过 **飞书 Bridge（远程桥接）**，你可以像使用云端助手一样，打开手机上的飞书私聊就能给工位电脑派任务、查内网、点审批、收产物。负责执行的是你自己那台电脑，它沿用原有的本地文件、CLI、MCP 与企业内网连接。
 
-[下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.5) · [使用指南](docs/user-guide.md) · [完整功能清单](docs/features.md) · [产品与架构复盘](docs/articles/2026-12-07-energymind-local-first-desktop-agent.md)
+[下载 macOS 版](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.6) · [使用指南](docs/user-guide.md) · [完整功能清单](docs/features.md) · [产品与架构复盘](docs/articles/2026-12-07-energymind-local-first-desktop-agent.md)
 
-EnergyMind 1.0.0-rc.5 · Apple 芯片 · macOS 26 及以上 · 桌面应用免费使用（按所选模型与第三方服务计费）
+EnergyMind 1.0.0-rc.6 · Apple 芯片 · macOS 26 及以上 · 桌面应用免费使用（按所选模型与第三方服务计费）
 
 ![EM 的应用大厅，显示 Harness、示波器、可视化、飞书连接、MCP 连接、邮件、技能、定时任务和多媒体](docs/media/app-hall.png)
 
@@ -110,11 +110,11 @@ macOS 版 Harness 可在对话中显示远程 MCP 工具提供的[只读结果�
 
 ## How｜选一件手头的工作试一次
 
-**1.0.0-rc.5（构建 1013）** 是 1.0 的第五个候选版。多步任务的步骤清单单独显示并默认展开，工具调用折叠成一行。你可以在对话里让 Harness 检查、开关、登录或移除 MCP 连接，也可以开关和导入技能，会改动设置的操作先请你确认。关闭技能窗口或连接验证失败时，已填写的内容会保留。用浏览器登录的 Responses 网关改由 Pi 直接接入，登录失效时可在原表单重新登录。读取凭据文件或通过云端工具上传前，Harness 会先问你。同一个密钥库只运行一份 EnergyMind，再次打开会回到已运行的窗口。
+**1.0.0-rc.6（构建 1014）** 是 1.0 的第六个候选版。macOS 上，Harness 运行的命令默认只能写入工作目录、临时目录和工具缓存，要改其他位置的文件时先请你确认，见[命令沙箱](docs/user-guide.md#macos-命令沙箱)。同一个问题里联网只需允许一次，较长的命令会完整检查，重复确认明显减少。示波器新增「可见区间积分」页签，直接显示当前视图内每条曲线的正、负、净积分。本版还修复了一批审批、飞书消息和定时结果的可靠性问题，例如免确认的 MCP 调用现在计入改动额度，定时结果不会发往未获授权的飞书账号。
 
 从 beta.7 或更早版本升级且需保留回退能力时，请先退出 EnergyMind，备份[飞书桥接数据](docs/user-guide.md#受控文件副本)。已安装早期 1.0.0 测试版的用户可在「帮助 → 关于 EnergyMind」选择测试版通道，点「检查更新」。更新后用原主密码解锁，在「关于 EnergyMind」核对版本和构建号。正式版通道跳过 Beta 和 RC。
 
-1. **安装应用。** 在搭载 Apple 芯片、运行 macOS 26 或更高版本的 Mac 上，下载并解压 macOS 安装包，将 `EnergyMind.app` 放进「应用程序」后打开。当前仅提供 Apple 芯片 macOS 安装包；桌面应用免费，模型与第三方服务按所选服务计费。在「帮助 → 关于 EnergyMind」中可以[选择正式版或测试版更新通道、查看更新说明和下载进度](docs/user-guide.md#检查更新)。各版本功能以发布说明为准。[下载安装包与发布说明](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.5)
+1. **安装应用。** 在搭载 Apple 芯片、运行 macOS 26 或更高版本的 Mac 上，下载并解压 macOS 安装包，将 `EnergyMind.app` 放进「应用程序」后打开。当前仅提供 Apple 芯片 macOS 安装包；桌面应用免费，模型与第三方服务按所选服务计费。在「帮助 → 关于 EnergyMind」中可以[选择正式版或测试版更新通道、查看更新说明和下载进度](docs/user-guide.md#检查更新)。各版本功能以发布说明为准。[下载安装包与发布说明](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.6)
 2. **解锁本机密钥库。** macOS 安装包只使用内置的密钥库版 Pi，无需安装终端 Pi。首次启动设置主密码，创建空密钥库。已有密钥库可用原主密码解锁。每次从「全部应用 → 密钥库」打开管理窗口，都需再次输入主密码，验证通过后可查看授权状态、轮换密钥或撤销本机授权。[升级与授权说明](docs/user-guide.md#本机密钥库)
 3. **选择模型。** 从 Harness 底部的模型菜单登录模型服务。使用兼容 OpenAI Responses API 或 Chat Completions 的网关时，可在「密钥库 → 模型 → 增加模型」填写配置，也可让 Harness 预填或先保存草稿。默认使用 API Key。提供桌面客户端信息的 Responses 网关可选「OAuth 登录」，填写基础地址后在浏览器授权。Harness 会按账号列出网关提供的型号，图片输入和思考强度以目录为准，无需逐个添加。工具调用逐项按原规则[请求确认](docs/user-guide.md#需要你确认的操作)。[自定义模型设置](docs/user-guide.md#自定义模型)
 
