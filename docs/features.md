@@ -2,9 +2,9 @@
 
 本文是 EnergyMind 公开版的功能目录：每项一句话说明能做什么、边界在哪里，并链接到说明它怎么用的地方。用法、数量上限和操作步骤只写在[使用指南](user-guide.md)；产品介绍和场景见 [README](../README.md)；产品与架构设计思路见[产品与架构复盘](articles/2026-12-07-energymind-local-first-desktop-agent.md)。
 
-**当前公开版本 1.0.0-rc.5（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
+**当前公开版本 1.0.0-rc.6（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
 
-- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.5)。
+- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.6)。
 - **支持范围**：当前不提供 Intel Mac、Windows 或 Linux 安装包。
 
 **标记说明。** 「试验」：已有实现，部分真实环境或双机场景仍在持续完善。「可选插件」：在「应用 → 内置插件」中单独启停，重启后生效。
@@ -144,7 +144,7 @@ Harness 在 EM 进程内读取和操作内置子 App 的窗口，你随时在同
 |---|---|---|
 | ARC-01 | 分层与隔离 | 外壳、Harness、Runtime 适配器和 App2App 工作进程分层隔离。子 App 窗口经统一契约接入（[与子 App 协同](user-guide.md#三与子-app-协同)）。外部 MCP 服务通过内置 Pi 客户端连接，逐次调用经 Harness 守卫判定（[MCP 连接](user-guide.md#mcp-连接)）。 |
 | SEC-01 | 数据去向 | 本地分析在本机完成；在线模型和外部服务会收到必要的内容，包括 Harness 查看的子 App 窗口状态和截图。 [数据与安全](user-guide.md#数据与安全) |
-| SEC-02 | 人工确认与凭据保护 | 凭据按连接来源分别保存。宿主识别的高风险操作需要确认；读过邮件、附件或子 App 窗口等外部内容后，联网操作另行确认。Harness 仍以用户权限运行。 [数据与安全](user-guide.md#数据与安全) |
+| SEC-02 | 人工确认与凭据保护 | 凭据按连接来源分别保存。宿主识别的高风险操作需要确认；读过邮件、附件或子 App 窗口等外部内容后，联网操作另行确认。macOS 上，Shell 命令只能写入工作目录、临时目录和工具缓存，改其他文件前先确认。Harness 仍以用户权限运行。 [数据与安全](user-guide.md#数据与安全) |
 | SEC-03 | 调用审计与被动打开 | 宿主工具调用和审批结果写入审计日志，MCP 执行记录保留在会话中。点击文件时不自动运行程序和脚本。 [数据与安全](user-guide.md#数据与安全) |
 
 ## 12｜暂不支持
