@@ -2,9 +2,9 @@
 
 本文是 EnergyMind 公开版的功能目录：每项一句话说明能做什么、边界在哪里，并链接到说明它怎么用的地方。用法、数量上限和操作步骤只写在[使用指南](user-guide.md)；产品介绍和场景见 [README](../README.md)；产品与架构设计思路见[产品与架构复盘](articles/2026-12-07-energymind-local-first-desktop-agent.md)。
 
-**当前公开版本 1.0.0-rc.4（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
+**当前公开版本 1.0.0-rc.5（Apple 芯片 · macOS 26 及以上）。** 安装包的功能范围见所下载版本的发布说明。
 
-- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.4)。
+- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.5)。
 - **支持范围**：当前不提供 Intel Mac、Windows 或 Linux 安装包。
 
 **标记说明。** 「试验」：已有实现，部分真实环境或双机场景仍在持续完善。「可选插件」：在「应用 → 内置插件」中单独启停，重启后生效。
@@ -26,7 +26,7 @@
 | 编号 | 功能 | 说明与边界 |
 |---|---|---|
 | DES-01 | 应用大厅与内置插件 | 大厅列出已启用的子 App，子 App 第一次打开时才加载。「多媒体」和「Modbus TCP」可在内置插件中启停，Modbus TCP 默认关闭。 [启动与切换](user-guide.md#启动与切换) |
-| DES-02 | 后台运行与 macOS 菜单栏 | 关闭窗口时，进行中的任务转到后台；关闭大厅后留在菜单栏并从 Dock 隐藏。 [启动与切换](user-guide.md#启动与切换) |
+| DES-02 | 后台运行与常驻图标 | 关闭窗口时，进行中的任务转到后台；关闭大厅后留在 macOS 菜单栏或 Windows 通知区域。再次启动回到已运行的应用。 [启动与切换](user-guide.md#启动与切换) |
 | DES-03 | 语言与外观 | 简体中文和 English；浅色、深色或跟随系统。 |
 | DES-04 | 安装、更新与退出 | 可选正式版或测试版通道，应用内检查、下载和校验更新，可回退手动换包。仅提供 Apple 芯片 macOS 26+ 安装包。核心依赖版本见 [README](../README.md)。第三方组件与许可见[第三方组件与对应源码](../THIRD-PARTY.md)。 [安装](user-guide.md#安装) · [检查更新](user-guide.md#检查更新) |
 | DES-05 | 错误提示 | 失败时用界面语言说明原因，原始堆栈只写日志。 [问题反馈](user-guide.md#问题反馈) |
@@ -39,7 +39,7 @@
 | HAR-01 | Agent 编排 | 多轮任务共享上下文，串联查找、计算、出图、制作文档和起草。随包 Runtime 是 Pi，暂无其他生产 Runtime。 [Harness](user-guide.md#harness) |
 | HAR-02 | 多会话并行与只读浏览 | 多个会话同时运行；其余历史会话可只读浏览。 [Harness](user-guide.md#harness) |
 | HAR-03 | 交互控制与后台运行 | 流式回答、插话、排队追问、Esc 立即中断；步骤较多的任务可显示做到哪一步；关闭窗口后任务留在后台。 [Harness](user-guide.md#harness) |
-| HAR-04 | 多模型与企业网关 | 可登录模型服务商，或在密钥库添加兼容 OpenAI 的模型。新供应商可先保存草稿，再填写 API Key 或通过浏览器授权。Responses 网关支持时，Harness 按 OAuth 账号同步型号，自动识别图片输入、工具调用和可选思考强度。同一轮可提出多个工具调用，逐项审批。可按型号在本机关闭图片输入。 [自定义模型](user-guide.md#自定义模型) |
+| HAR-04 | 多模型与企业网关 | 可登录模型服务商，或在密钥库添加兼容 OpenAI 的模型。用 API Key 的新供应商可先保存草稿。用浏览器登录的 Responses 网关只需填写地址，登录失效后可在同一窗口重新登录，Harness 按账号列出型号，图片输入、上下文长度和思考强度以网关目录为准。工具调用逐项审批。 [自定义模型](user-guide.md#自定义模型) |
 | HAR-05 | 视觉、附件与渲染 | 图片和文件附件、点击图片查看大图、视觉能力验证、Markdown 输入与渲染；把 Harness 窗口保存为 PNG。 [Harness](user-guide.md#harness) |
 | HAR-06 | 技能 / MCP / CLI 选择、工具额度与工作区 | 在「＋」菜单为单条提问各选一项技能、MCP 和 CLI，用 `@` 引用文件；每个问题有工具调用额度；每个会话有自己的文件夹，不自动清理。 [Harness](user-guide.md#harness) · [对话文件夹](user-guide.md#对话文件夹) |
 | HAR-07 | 长会话续接 | 点模型名旁的圆环查看当前上下文、累计用量和缓存读取占比。空闲时用菜单或 `/compact` 生成摘要，继续对话时可回查当前会话的原话。 [长会话续接](user-guide.md#长会话续接) |
