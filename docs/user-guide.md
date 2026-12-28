@@ -81,7 +81,7 @@ EM 的重点是**重型文件的同窗协同分析**：百万行录波、大型�
 
 ## 安装
 
-本文说明 EnergyMind 公开版的使用方法。当前仅提供 Apple 芯片 Mac（macOS 26 及以上）公开安装包，校验和与对应版本的功能范围见[发布页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.9)。
+本文说明 EnergyMind 公开版的使用方法。当前仅提供 Apple 芯片 Mac（macOS 26 及以上）公开安装包，校验和与对应版本的功能范围见[发布页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.10)。
 
 | 平台 | 使用方法 |
 | --- | --- |
@@ -163,7 +163,7 @@ macOS 安装包内置 Python、Qt、Node.js 和 Pi，无需另装运行环境。
 
 ### 检查更新
 
-**替换早期 5.x 安装包**　EnergyMind 从 1.0.0 Beta 重新编号，旧版不会提示升级到 1.x。请先确认 Mac 搭载 Apple 芯片并运行 macOS 26 或更高版本。首次升级需完整退出 EnergyMind，再从[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.9)手动下载以 `macOS26-arm64.zip` 结尾的包，解压后替换「应用程序」中的旧版。无需清空历史记录或删除原有配置。首次打开时按[本机密钥库](#本机密钥库)的说明设置主密码并连接服务。系统不符合要求时请先升级 macOS。
+**替换早期 5.x 安装包**　EnergyMind 从 1.0.0 Beta 重新编号，旧版不会提示升级到 1.x。请先确认 Mac 搭载 Apple 芯片并运行 macOS 26 或更高版本。首次升级需完整退出 EnergyMind，再从[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.10)手动下载以 `macOS26-arm64.zip` 结尾的包，解压后替换「应用程序」中的旧版。无需清空历史记录或删除原有配置。首次打开时按[本机密钥库](#本机密钥库)的说明设置主密码并连接服务。系统不符合要求时请先升级 macOS。
 
 在「帮助 → 关于 EnergyMind」中选择「更新通道」，点「检查更新」查询可用版本。检查和后台提醒使用同一通道，均不会自动下载或替换应用。
 
@@ -178,7 +178,7 @@ macOS 安装包内置 Python、Qt、Node.js 和 Pi，无需另装运行环境。
 
 应用自动重开后，解锁窗口会短暂显示「正在确认新版启动」。确认通过后，输入原主密码解锁。进入大厅后，可在「帮助 → 关于 EnergyMind」核对版本号和构建号。若更新助手在换包后提前退出，新版会重新核对本机新旧应用的签名和版本。
 
-安装要求应用所在文件夹可写。无法应用内更新时，从[发布页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.9)下载 ZIP 替换整个 `EnergyMind.app`。
+安装要求应用所在文件夹可写。无法应用内更新时，从[发布页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.10)下载 ZIP 替换整个 `EnergyMind.app`。
 
 ---
 
