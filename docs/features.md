@@ -2,9 +2,9 @@
 
 用法和操作步骤见[使用指南](user-guide.md)，场景见 [README](../README.md)，设计思路见[产品与架构复盘](articles/2026-12-07-energymind-local-first-desktop-agent.md)。
 
-**当前公开版本 1.0.0-rc.10（Apple 芯片 · macOS 26 及以上）。**
+**当前公开版本 1.0.0-rc.11（Apple 芯片 · macOS 26 及以上）。**
 
-- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.10)。
+- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.11)。
 - **支持范围**：当前不提供 Intel Mac、Windows 或 Linux 安装包。
 
 **标记说明。** 「试验」：已有实现，部分真实环境或双机场景仍待验证。「可选插件」：在「应用 → 内置插件」中单独启停，重启后生效。
