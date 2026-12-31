@@ -2,9 +2,9 @@
 
 用法和操作步骤见[使用指南](user-guide.md)，场景见 [README](../README.md)，设计思路见[产品与架构复盘](articles/2026-12-07-energymind-local-first-desktop-agent.md)。
 
-**当前公开版本 1.0.0-rc.12（Apple 芯片 · macOS 26 及以上）。**
+**当前公开版本 1.0.0-rc.13（Apple 芯片 · macOS 26 及以上）。**
 
-- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.12)。
+- **公开安装包**：仅提供 Apple 芯片 macOS（macOS 26 及以上）。签名与公证状态见[发行页](https://github.com/EugeneJian/EnergyMind-Releases/releases/tag/v1.0.0-rc.13)。
 - **支持范围**：当前不提供 Intel Mac、Windows 或 Linux 安装包。
 
 在 Harness 里直接问「这个功能从哪里打开，怎样确认操作成功？」或点下表中的链接查看步骤。标有「试验」的功能仍在验证。「可选插件」在「应用 → 内置插件」中启停，重启后生效。
@@ -38,12 +38,13 @@
 |---|---|---|
 | HAR-01 | Agent 编排 | 用自然语言交代目标，串联查找、计算、出图、制作文档和起草。 [Harness](user-guide.md#harness) · [典型场景](user-guide.md#典型场景) |
 | HAR-02 | 多会话并行与只读浏览 | 多个会话同时运行；其余历史会话可只读浏览。 [Harness](user-guide.md#harness) |
-| HAR-03 | 交互控制与后台运行 | 回复中可插话、排队追问或按 Esc 停止。独立任务可排队，关窗后可在后台继续。 [提问与输入](user-guide.md#提问与输入) · [两端排队](user-guide.md#任务排队与交付) |
+| HAR-03 | 交互控制与后台运行 | 回复中可插话、排队追问或按 Esc 停止。独立任务可排队，关窗后可在后台继续。之前的问题可以修改后在新对话中重问。 [提问与输入](user-guide.md#提问与输入) · [修改并重问](user-guide.md#修改并重问) · [两端排队](user-guide.md#任务排队与交付) |
 | HAR-04 | 多模型与企业网关 | 从 Harness 底部登录或切换模型。在密钥库添加兼容 OpenAI 的模型，可用 API Key 或浏览器登录支持的网关。图片输入、上下文和思考强度取决于型号。 [模型](user-guide.md#模型) · [自定义模型](user-guide.md#自定义模型) |
 | HAR-05 | 视觉、附件与渲染 | 图片和文件附件、点击图片查看大图、视觉能力验证、Markdown 输入与渲染；把 Harness 窗口保存为 PNG。 [Harness](user-guide.md#harness) |
 | HAR-06 | 技能 / MCP / CLI 选择、工具额度与工作区 | 用「＋」为单条提问各选一项技能、MCP 和 CLI，用 `@` 引用文件。 [提问与输入](user-guide.md#提问与输入) · [工具额度](user-guide.md#工具额度) · [对话文件夹](user-guide.md#对话文件夹) |
 | HAR-07 | 长会话续接 | 点模型名旁的圆环查看当前上下文、累计用量和缓存读取占比。空闲时用菜单或 `/compact` 生成摘要，继续对话时可回查当前会话的原话。 [长会话续接](user-guide.md#长会话续接) |
 | HAR-08 | 直接询问 EM 的用法 | 按需查阅本版指南，用你的语言介绍功能、说明步骤，并可配示例图或流程图。 [直接问 Harness](user-guide.md#直接问-harness) · [认识 EM](user-guide.md#认识-energymind) |
+| HAR-09 | 网页阅读（仅 macOS） | 做调研时搜索和读取网页，回答附来源。需要登录的网站由你在窗口里登录，状态加密保存，可随时移除。只读，不发帖、不填表。 [网页阅读](user-guide.md#网页阅读) |
 
 ## 03｜会话检索、整理与多设备同步
 
@@ -52,9 +53,10 @@
 | SES-01 | 历史侧栏与批量整理 | 拖动边缘调整侧栏宽度，支持搜索、排序、文件夹、星标、归档和批量操作；运行中或等待确认的会话不能删除。 [Harness](user-guide.md#harness) |
 | SES-02 | 用自然语言整理 | 让 Harness 盘点、分类、改名和归档会话。桌面端查阅历史不占工具额度，批量删除时核对清单后一次确认。 [查找和提炼会话](user-guide.md#查找和提炼会话) |
 | SES-03 | AI 搜索、离线全文检索与提炼 | 可单独选择搜索模型，按原话、主题、消息时间或会话属性找回讨论、追问和核对原文。AI 搜索把问题和相关问答发给所选模型，原文搜索只查本机。两者均按会话显示话题卡，可切换片段、定位原文，搜索不保存为新会话。可单独提炼决定、待办和产物。[查找和提炼会话](user-guide.md#查找和提炼会话) |
-| SES-04 | 稳定会话 ID | 改名、归档和同步后 ID 不变，可在其他对话中引用。 [查找和提炼会话](user-guide.md#查找和提炼会话) |
+| SES-04 | 引用另一条会话 | 右键「在当前对话中引用」，标签写明来源并可点击打开。会话 ID 在改名、归档和同步后不变，可复制到飞书使用。 [查找和提炼会话](user-guide.md#查找和提炼会话) |
 | SES-05 | iCloud 会话同步（试验） | 仅签名 macOS 版，默认关闭。会话和文件共用一个同步开关。独立附件和交付文件按[文件同步规则](user-guide.md#在多台-mac-间同步会话试验)以明文同步。 |
 | SES-06 | 会话加密 | 默认关闭。在「密钥库 → 会话加密」开启，保护会话、计划和飞书桥接记录中的内容。工作区文件另存，不随之加密。 [保护范围与恢复码](user-guide.md#会话加密) |
+| SES-07 | 导出会话、记忆和技能 | 从「文件」菜单写成普通文件，停用 EM 后仍可阅读和搜索。不联网，附清单说明缺项。导出的文件没有加密。 [导出步骤与范围](user-guide.md#导出会话记忆和技能) |
 
 ## 04｜Skills 技能体系
 
@@ -74,7 +76,7 @@
 | OFF-02 | Excel | 读取 XLSX、XLSM、XLS；生成和更新 XLSX。公式的值由 Excel 计算。 [办公文件](user-guide.md#办公文件) |
 | OFF-03 | PowerPoint | 读取和生成可编辑的 PPTX，支持模板版式。 [办公文件](user-guide.md#办公文件) |
 | OFF-04 | PDF 与 HTML 打印 | 提取、拆分、合并、填表，扫描页交给视觉模型；HTML 打印为 PDF。只处理未加密的 PDF，不改写已有正文。 [办公文件](user-guide.md#办公文件) |
-| OFF-05 | Mermaid 离线绘图 | 用自然语言画图和改图，离线预览和导出。 [Mermaid](user-guide.md#mermaid) |
+| OFF-05 | Mermaid 离线绘图 | 用自然语言画图和改图，离线预览和导出，在飞书回答中显示为图片。 [Mermaid](user-guide.md#mermaid) |
 | MED-01 | 多媒体工作室（可选插件） | 配置生图、参考图编辑、语音合成和识别服务。调用可能计费，确认方式取决于设置。 [会话内生图与语音](user-guide.md#会话内生图与语音) |
 | MED-02 | Harness 语音输入（可选插件） | 设好默认 ASR 后，点输入框麦克风录音，转写后可修改再发送。 [语音输入](user-guide.md#会话内生图与语音) |
 
@@ -85,7 +87,7 @@
 | CON-01 | 企业邮箱接入 | IMAP/SMTP、Exchange 365（Microsoft Graph）和 Exchange Server（EWS），多账号。 [邮件](user-guide.md#邮件) |
 | CON-02 | 邮件桌面工作流与离线副本 | 收信、搜索、归档、关注和加密的离线副本。 [邮件](user-guide.md#邮件) |
 | CON-03 | 邮件交给 Harness 与带附件草稿 | 从邮件窗口把正文与支持的附件交给 Harness 起草。由你核对收件人、正文和附件并确认发送。 [草稿与发送](user-guide.md#草稿与发送) |
-| CON-04 | 飞书连接与远程桥接 | 从「飞书连接」启动 Bridge。本人私聊与桌面可共用会话、排队和审批。 [安装与登录](user-guide.md#安装与登录) · [远程桥接](user-guide.md#远程桥接bridge) · [跨端审批与恢复](user-guide.md#跨端审批与恢复) |
+| CON-04 | 飞书连接与远程桥接 | 从「飞书连接」启动 Bridge。本人私聊与桌面可共用会话、排队和审批。在桌面续聊有话题的对话时，问答也会发到话题，可逐个对话停止。 [安装与登录](user-guide.md#安装与登录) · [远程桥接](user-guide.md#远程桥接bridge) · [跨端审批与恢复](user-guide.md#跨端审批与恢复) |
 | CON-05 | 飞书任务卡与会话命令 | 用 `/sessions` 切换会话，`/model` 和 `/thinking` 调整模型与思考级别。用 `/status` 核对进度和附件送达，按需补送，`/stop` 停止任务。 [任务排队与交付](user-guide.md#任务排队与交付) |
 | CON-06 | MCP 连接 | 在「MCP 连接」添加 HTTPS 服务，按需选择无需认证、OAuth、API Key、Bearer Token 或自定义请求头。可设置免确认工具、导入或导出清单。 [MCP 连接](user-guide.md#mcp-连接) · [工具确认](user-guide.md#mcp-工具确认) |
 | CON-07 | MCP App 只读卡片 | 支持的远程工具可在 macOS 对话中显示卡片、放大阅读，并在本机加密保存近期卡片供离线重看。历史卡片不参与同步。[只读结果卡片](user-guide.md#只读结果卡片) |
@@ -147,7 +149,7 @@ Harness 在 EM 进程内读取和操作内置子 App 的窗口，你随时在同
 | 编号 | 功能 | 说明与边界 |
 |---|---|---|
 | ARC-01 | 模型、运行时与 Harness | 模型提出步骤，Pi 驱动对话和工具调用，Harness 管理会话、权限和记录。 [谁负责什么](user-guide.md#谁负责什么) · [窗口协同](user-guide.md#harness-操作窗口) |
-| SEC-01 | 数据去向 | 本机计算、模型服务、外部连接和多端同步各有不同的数据范围。 [数据与安全](user-guide.md#数据与安全) · [已知限制](user-guide.md#已知限制) |
+| SEC-01 | 数据去向 | 发送前核对本次附件的接收模型。桌面可逐项决定哪些工具结果发给模型。了解本机计算、模型服务、外部连接和多端同步的数据范围。 [数据与安全](user-guide.md#数据与安全) · [已知限制](user-guide.md#已知限制) |
 | SEC-02 | 人工确认与凭据保护 | 按操作风险和当前授权请求确认。可开启「严格确认」。macOS 上 Shell 命令另有写入范围限制。 [确认规则](user-guide.md#需要你确认的操作) · [命令沙箱](user-guide.md#macos-命令沙箱) · [联网](user-guide.md#外部内容与联网) |
 | SEC-03 | 调用审计与被动打开 | 宿主工具调用和审批结果写入审计日志，MCP 执行记录保留在会话中。点击文件时不自动运行程序和脚本。 [数据与安全](user-guide.md#数据与安全) |
 
